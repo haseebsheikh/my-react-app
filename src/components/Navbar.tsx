@@ -66,7 +66,7 @@ const Navbar = () => {
                     </Menu>
 
 
-                    {user ? (
+                    {/* {user ? (
                         <>
                             <Typography variant="body1" sx={{ mr: 2 }}>
                                 Hello, {user.name}
@@ -79,7 +79,7 @@ const Navbar = () => {
                         <Button color="inherit" component={RouterLink} to="/login">
                             Login
                         </Button>
-                    )}
+                    )} */}
 
                     <IconButton
                         size="large"

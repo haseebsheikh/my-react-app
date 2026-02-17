@@ -11,6 +11,7 @@ import Box from '@mui/material/Box';
 import Alert from '@mui/material/Alert';
 import { useCart } from '../context/CartContext';
 import { useNavigate } from 'react-router-dom';
+import { FormControlLabel, Radio, RadioGroup } from '@mui/material';
 
 const schema = z.object({
     firstName: z.string().min(2, 'First name is required'),
@@ -27,6 +28,7 @@ const Checkout = () => {
     const { cart, subtotal, clearCart } = useCart();
     const navigate = useNavigate();
     const [success, setSuccess] = useState(false);
+    const [paymentMethod, setPaymentMethod] = useState('cash');
     const {
         control,
         handleSubmit,
@@ -173,7 +175,16 @@ const Checkout = () => {
                                 )}
                             />
                         </Grid>
+                        {/* radio buttons for payment method */}
                         <Grid size={{ xs: 12 }}>
+                            <RadioGroup
+                                name="paymentMethod"
+                                value={paymentMethod}
+                                onChange={(e) => setPaymentMethod(e.target.value)}
+                            >
+                                <FormControlLabel value="cash" control={<Radio />} label="Cash On Delivery" />
+                                {/* <FormControlLabel value="card" control={<Radio />} label="Credit Card" /> */}
+                            </RadioGroup>
                             <Button type="submit" variant="contained" size="large" fullWidth>
                                 Place Order (${subtotal.toFixed(2)})
                             </Button>

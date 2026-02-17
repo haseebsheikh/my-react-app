@@ -1,5 +1,20 @@
 import { Product } from '../types';
 
+export const MOCK_USER = [{
+    id: 1,
+    name: "John Doe",
+    email: "john.doe@yopmail.com",
+    role: "user",
+    password: "John@123",
+},
+{
+    id: 2,
+    name: "Jane Doe",
+    email: "jane.doe@yopmail.com",
+    role: "user",
+    password: "Jane@123",
+}]
+
 export const MOCK_ORDER = {
     id: 1,
     firstName: "John",

@@ -21,9 +21,9 @@ const AppRoutes = () => {
                 <Route
                     path="checkout"
                     element={
-                        <RequireAuth>
-                            <Checkout />
-                        </RequireAuth>
+                        // <RequireAuth>
+                        <Checkout />
+                        // </RequireAuth>
                     }
                 />
                 <Route path="login" element={<Login />} />
